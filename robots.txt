@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agresidsemarang.com/sitemap.xml
