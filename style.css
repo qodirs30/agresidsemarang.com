@@ -4,8 +4,11 @@
     --accent-orange: #FF0000;
     --accent-orange-hover: #CC0000;
     --text-dark: #1E293B;
+    --text-color: #334155;
+    --text-light: #475569;
     --text-muted: #64748B;
     --bg-light: #F8FAFC;
+    --light-bg: #F8FAFC;
     --white: #FFFFFF;
     --tokopedia-green: #03AC0E;
     --shopee-orange: #EE4D2D;
@@ -24,6 +27,7 @@
 html {
     scroll-behavior: smooth;
     font-size: 16px;
+    overflow-x: hidden;
 }
 
 body {
@@ -32,6 +36,23 @@ body {
     line-height: 1.6;
     background-color: var(--bg-light);
     overflow-x: hidden;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--accent-orange);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 /* Typography */
@@ -68,6 +89,7 @@ p {
 
 section {
     padding: 6rem 0;
+    overflow-x: clip;
 }
 
 /* Utilities */
@@ -77,7 +99,8 @@ section {
     justify-content: center;
     gap: 0.5rem;
     padding: 0.875rem 1.75rem;
-    border-radius: 50px;
+    min-height: 44px;
+    border-radius: 10px;
     font-weight: 600;
     text-decoration: none;
     transition: all 0.3s ease;
@@ -184,6 +207,10 @@ section {
 }
 
 .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.25rem;
     text-decoration: none;
     color: var(--text-dark);
     font-weight: 600;
@@ -414,7 +441,7 @@ section {
 
 .about-image img {
     width: 100%;
-    height: 100%;
+    height: auto;
     object-fit: cover;
     display: block;
     transition: transform 0.5s ease;
@@ -432,13 +459,18 @@ section {
 .marketplace-cards {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 2rem;
     margin-top: 3rem;
 }
 
 .market-card {
-    flex: 1 1 calc(25% - 2rem);
-    min-width: 220px;
+    flex: 0 1 calc(33.333% - 1.5rem);
+    min-width: 260px;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     background: var(--white);
     border-radius: 20px;
     padding: 3rem 2rem;
@@ -498,6 +530,12 @@ section {
 .market-card p {
     color: var(--text-muted);
     margin-bottom: 2rem;
+    flex-grow: 1;
+}
+
+.market-card .btn {
+    margin-top: auto;
+    width: 100%;
 }
 
 .btn-tokopedia {
@@ -576,6 +614,8 @@ section {
 
 .service-image img {
     width: 100%;
+    height: auto;
+    display: block;
     border-radius: 20px;
     box-shadow: var(--shadow-lg);
     object-fit: cover;
@@ -824,8 +864,8 @@ section {
 .benefit-tag {
     padding: 0.5rem 1rem;
     background: rgba(220, 53, 69, 0.1);
-    color: var(--accent-orange);
-    border-radius: 50px;
+    color: #B91C1C;
+    border-radius: 8px;
     font-weight: 600;
     font-size: 0.9rem;
 }
@@ -837,6 +877,7 @@ section {
 
 .care-image img {
     width: 100%;
+    height: auto;
     border-radius: 20px;
     box-shadow: var(--shadow-lg);
     object-fit: cover;
@@ -965,7 +1006,7 @@ section {
 }
 
 .footer-addr {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.9);
     margin-bottom: 2rem;
     line-height: 1.8;
 }
@@ -1040,7 +1081,7 @@ section {
 }
 
 .social-cta-content > p {
-    color: rgba(255,255,255,0.7);
+    color: rgba(255,255,255,0.88);
     font-size: 1.1rem;
     margin-bottom: 3rem;
 }
@@ -1053,12 +1094,6 @@ section {
     align-items: flex-end;
 }
 
-/* Floating animation keyframes */
-@keyframes float-icon {
-    0%, 100% { transform: translateY(0px); }
-    50%       { transform: translateY(-14px); }
-}
-
 /* Compact icon box */
 .social-cta-icon {
     display: flex;
@@ -1067,7 +1102,11 @@ section {
     gap: 0.85rem;
     text-decoration: none;
     color: var(--white);
-    animation: float-icon 3.5s ease-in-out infinite;
+    transition: transform 0.25s ease;
+}
+
+.social-cta-icon:hover {
+    transform: translateY(-4px);
 }
 
 .social-cta-icon i {
@@ -1146,8 +1185,8 @@ section {
 .footer-bottom {
     text-align: center;
     padding-top: 2rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    color: rgba(255, 255, 255, 0.6);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.85);
     font-size: 0.9rem;
 }
 
@@ -1204,6 +1243,18 @@ section {
 
     .marketplace-cards {
         flex-direction: column;
+        align-items: stretch;
+    }
+
+    .market-card {
+        flex: 1 1 auto;
+        max-width: none;
+        min-width: 0;
+    }
+
+    .service-image::before,
+    .care-image::before {
+        display: none;
     }
 
     .gallery-grid {
@@ -1220,25 +1271,12 @@ section {
     }
 }
 
-/* Quick Actions Section (UI/UX Pro Max) */
+/* Quick Actions Section */
 .quick-actions {
     background: linear-gradient(135deg, #0A2540 0%, #031326 100%);
     color: var(--white);
     position: relative;
     overflow: hidden;
-}
-
-/* Add a glowing neon effect in the background */
-.quick-actions::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(255, 0, 0, 0.05) 0%, transparent 60%);
-    pointer-events: none;
-    z-index: 1;
 }
 
 .quick-actions .section-container {
@@ -1250,20 +1288,6 @@ section {
     color: var(--white);
 }
 
-.quick-actions-badge {
-    display: inline-block;
-    background: rgba(255, 0, 0, 0.15);
-    color: #FF3B30;
-    padding: 0.4rem 1rem;
-    border-radius: 50px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 1rem;
-    border: 1px solid rgba(255, 0, 0, 0.2);
-}
-
 .quick-actions-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -1272,10 +1296,8 @@ section {
 }
 
 .action-card {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 24px;
     padding: 3rem 2.5rem;
     text-align: center;
