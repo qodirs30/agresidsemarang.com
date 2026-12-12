@@ -530,6 +530,20 @@ section {
     background-color: #007BB5;
 }
 
+.market-card.siplah::before,
+.btn-siplah {
+    background-color: #18549b;
+}
+
+.btn-siplah {
+    color: white;
+}
+
+.btn-siplah:hover,
+.btn-siplah:focus-visible {
+    background-color: #103c72;
+}
+
 .market-card.tiktok::before {
     background-color: #010101;
 }
